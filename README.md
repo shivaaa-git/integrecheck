@@ -1,6 +1,6 @@
 # IntegriCheck — Multi-Modal Class Assignment Similarity & Syndicate Detector
 
-[![CI](https://github.com/shiva12140/integrecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/shiva12140/integrecheck/actions/workflows/ci.yml)
+[![CI](https://github.com/shivaaa-git/integrecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/shivaaa-git/integrecheck/actions/workflows/ci.yml)
 
 **Live Demo:** https://integrecheck.onrender.com
 
@@ -36,7 +36,7 @@ flowchart LR
 ## Local Setup & Run
 
 ```bash
-git clone https://github.com/shiva12140/integrecheck.git
+git clone https://github.com/shivaaa-git/integrecheck.git
 cd integrecheck
 
 # Optional: enable Deep AI checks
@@ -72,4 +72,4 @@ The repository includes [`render.yaml`](render.yaml) and [`backend/Procfile`](ba
 
 ## Author
 
-Developed by **Shiva** ([`@shiva12140`](https://github.com/shiva12140))
+Developed by **Shiva** ([`@shivaaa-git`](https://github.com/shivaaa-git))

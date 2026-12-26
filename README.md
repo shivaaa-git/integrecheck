@@ -1,4 +1,6 @@
-# IntegriCheck — Multi-Modal Class Assignment Similarity & Syndicate Detector
+# IntegriCheck
+
+Multi-modal class assignment similarity and copying-ring detector.
 
 [![CI](https://github.com/shivaaa-git/integrecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/shivaaa-git/integrecheck/actions/workflows/ci.yml)
 
@@ -73,3 +75,8 @@ The repository includes [`render.yaml`](render.yaml) and [`backend/Procfile`](ba
 ## Author
 
 Developed by **Shiva** ([`@shivaaa-git`](https://github.com/shivaaa-git))
+
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

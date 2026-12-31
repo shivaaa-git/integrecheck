@@ -139,17 +139,35 @@ class IntegriCheckHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json({"error": "Invalid JSON body"}, status=400)
             return
 
+        if not isinstance(body_obj, dict):
+            self._send_json({"error": "JSON body must be an object"}, status=400)
+            return
+
         messages = body_obj.get("messages")
         if not isinstance(messages, list) or not messages:
             self._send_json({"error": "Request must include a non-empty 'messages' list"}, status=400)
             return
 
+        try:
+            raw_max_tokens = body_obj.get("max_tokens")
+            raw_temp = body_obj.get("temperature")
+            raw_top_p = body_obj.get("top_p")
+            max_tokens = min(max(1, int(512 if raw_max_tokens is None else raw_max_tokens)), 2048)
+            temperature = float(0.2 if raw_temp is None else raw_temp)
+            top_p = float(0.7 if raw_top_p is None else raw_top_p)
+        except (TypeError, ValueError):
+            self._send_json(
+                {"error": "Invalid numeric value for max_tokens, temperature, or top_p"},
+                status=400,
+            )
+            return
+
         forward_payload = {
             "model": str(body_obj.get("model") or DEFAULT_MODEL),
             "messages": messages,
-            "max_tokens": min(max(1, int(body_obj.get("max_tokens") or 512)), 2048),
-            "temperature": float(body_obj.get("temperature") if body_obj.get("temperature") is not None else 0.2),
-            "top_p": float(body_obj.get("top_p") if body_obj.get("top_p") is not None else 0.7),
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+            "top_p": top_p,
         }
 
         try:

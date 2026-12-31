@@ -90,6 +90,20 @@ class TestIntegriCheckServer(unittest.TestCase):
             )
             self.assertEqual(st_bad, 400)
 
+            st_bad_num, err_num = self._request(
+                "/api/analyze",
+                method="POST",
+                body=json.dumps(
+                    {
+                        "messages": [{"role": "user", "content": "Compare"}],
+                        "max_tokens": "not-an-int",
+                    }
+                ).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+            )
+            self.assertEqual(st_bad_num, 400)
+            self.assertIn("error", json.loads(err_num.decode("utf-8")))
+
             conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
             conn.putrequest("POST", "/api/analyze")
             conn.putheader("Content-Type", "application/json")

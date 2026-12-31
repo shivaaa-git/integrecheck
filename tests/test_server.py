@@ -10,7 +10,6 @@ import threading
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
-from urllib.parse import urlparse
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "backend"))
